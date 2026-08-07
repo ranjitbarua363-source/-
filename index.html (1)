@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Science Exam</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(-45deg,#00c6ff,#0072ff,#8e2de2,#ff6a00,#00c853);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+overflow:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+#lock{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:22px;
+box-shadow:0 12px 35px rgba(0,0,0,.35);
+text-align:center;
+color:white;
+max-width:650px;
+width:100%;
+}
+
+h1{
+font-size:40px;
+margin-bottom:10px;
+}
+
+h2{
+font-size:28px;
+margin-bottom:18px;
+}
+
+p{
+font-size:20px;
+line-height:1.6;
+}
+
+#countdown{
+margin-top:25px;
+font-size:34px;
+font-weight:bold;
+color:#fff200;
+}
+
+#paper{
+display:none;
+width:100%;
+height:100vh;
+}
+
+iframe{
+width:100%;
+height:100%;
+border:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="lock">
+
+<div class="card">
+
+<h1>🧪 Exam : Science</h1>
+
+<h2>Acid, Base & Salt</h2>
+
+<p>📄 প্রশ্নপত্র এখনো প্রকাশ করা হয়নি</p>
+
+<br>
+
+<p>
+🕖 নির্ধারিত সময়ঃ<br>
+<b>৮ আগস্ট ২০২৬, সকাল ৭:১৫</b>
+</p>
+
+<div id="countdown"></div>
+
+</div>
+
+</div>
+
+<div id="paper">
+
+<iframe src="question.pdf"></iframe>
+
+</div>
+
+<script>
+
+const unlock = new Date("2026-08-08T07:15:00+06:00");
+
+function update(){
+
+const now = new Date();
+
+const diff = unlock - now;
+
+if(diff <= 0){
+
+document.getElementById("lock").style.display="none";
+document.getElementById("paper").style.display="block";
+
+return;
+
+}
+
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff/(1000*60*60))%24);
+const minutes=Math.floor((diff/(1000*60))%60);
+const seconds=Math.floor((diff/1000)%60);
+
+document.getElementById("countdown").innerHTML=
+`${days} দিন ${hours} ঘণ্টা ${minutes} মিনিট ${seconds} সেকেন্ড`;
+
+}
+
+setInterval(update,1000);
+
+update();
+
+</script>
+
+</body>
+</html>
